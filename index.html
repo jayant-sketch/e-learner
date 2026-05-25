@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>e-Learner – AI-Powered E-Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <span class="logo-icon">📚</span>
+    <span class="logo-text">e-<strong>Learner</strong></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#library">Library</a></li>
+    <li><a href="#ai-chat">AI Chat</a></li>
+    <li><a href="#categories">Categories</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-ghost" onclick="openModal('loginModal')">Login</button>
+    <button class="btn-primary" onclick="openModal('signupModal')">Sign Up</button>
+  </div>
+  <button class="hamburger" id="hamburger">☰</button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMobile()">Home</a>
+  <a href="#library" onclick="closeMobile()">Library</a>
+  <a href="#ai-chat" onclick="closeMobile()">AI Chat</a>
+  <a href="#categories" onclick="closeMobile()">Categories</a>
+  <button class="btn-primary" onclick="closeMobile();openModal('signupModal')">Sign Up Free</button>
+</div>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="grid-lines"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">✨ AI-Powered Learning Platform</div>
+    <h1 class="hero-title">Your Intelligent<br><span class="gradient-text">E-Library</span><br>Awaits</h1>
+    <p class="hero-sub">Discover thousands of books, get personalized AI recommendations, and chat with our intelligent assistant to find your next great read.</p>
+    <div class="hero-cta">
+      <button class="btn-primary btn-lg" onclick="scrollTo('library')">Explore Library</button>
+      <button class="btn-outline btn-lg" onclick="scrollTo('ai-chat')">Try AI Chat</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">50K+</span><span class="stat-label">Books</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">120K+</span><span class="stat-label">Learners</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">4.9★</span><span class="stat-label">Rating</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="book-stack">
+      <div class="book b1">Python Mastery</div>
+      <div class="book b2">Data Science</div>
+      <div class="book b3">AI & ML</div>
+      <div class="book b4">Web Dev</div>
+      <div class="book b5">UX Design</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section categories-section" id="categories">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Browse by Topic</span>
+      <h2>Explore <span class="gradient-text">Categories</span></h2>
+      <p>From programming to philosophy — find what sparks your curiosity.</p>
+    </div>
+    <div class="categories-grid">
+      <div class="category-card" onclick="filterBooks('programming')">
+        <div class="cat-icon">💻</div>
+        <h3>Programming</h3>
+        <span class="cat-count">12,400 books</span>
+      </div>
+      <div class="category-card" onclick="filterBooks('data-science')">
+        <div class="cat-icon">📊</div>
+        <h3>Data Science</h3>
+        <span class="cat-count">8,200 books</span>
+      </div>
+      <div class="category-card" onclick="filterBooks('ai-ml')">
+        <div class="cat-icon">🤖</div>
+        <h3>AI & Machine Learning</h3>
+        <span class="cat-count">6,800 books</span>
+      </div>
+      <div class="category-card" onclick="filterBooks('design')">
+        <div class="cat-icon">🎨</div>
+        <h3>Design & UX</h3>
+        <span class="cat-count">5,100 books</span>
+      </div>
+      <div class="category-card" onclick="filterBooks('business')">
+        <div class="cat-icon">💼</div>
+        <h3>Business</h3>
+        <span class="cat-count">9,300 books</span>
+      </div>
+      <div class="category-card" onclick="filterBooks('science')">
+        <div class="cat-icon">🔬</div>
+        <h3>Science</h3>
+        <span class="cat-count">7,600 books</span>
+      </div>
+      <div class="category-card" onclick="filterBooks('mathematics')">
+        <div class="cat-icon">➗</div>
+        <h3>Mathematics</h3>
+        <span class="cat-count">4,900 books</span>
+      </div>
+      <div class="category-card" onclick="filterBooks('philosophy')">
+        <div class="cat-icon">🧠</div>
+        <h3>Philosophy</h3>
+        <span class="cat-count">3,700 books</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIBRARY SECTION -->
+<section class="section library-section" id="library">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Digital Collection</span>
+      <h2>Featured <span class="gradient-text">Books</span></h2>
+      <p>Hand-picked titles across every discipline to fuel your learning journey.</p>
+    </div>
+    <div class="library-controls">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search books, authors, topics..." oninput="searchBooks(this.value)">
+      </div>
+      <div class="filter-tabs">
+        <button class="tab active" onclick="filterBooksTab(this,'all')">All</button>
+        <button class="tab" onclick="filterBooksTab(this,'programming')">Programming</button>
+        <button class="tab" onclick="filterBooksTab(this,'ai-ml')">AI & ML</button>
+        <button class="tab" onclick="filterBooksTab(this,'design')">Design</button>
+        <button class="tab" onclick="filterBooksTab(this,'business')">Business</button>
+      </div>
+    </div>
+    <div class="books-grid" id="booksGrid"></div>
+    <div class="load-more-wrap">
+      <button class="btn-outline" onclick="loadMoreBooks()">Load More Books</button>
+    </div>
+  </div>
+</section>
+
+<!-- AI CHAT SECTION -->
+<section class="section ai-section" id="ai-chat">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Powered by Claude AI</span>
+      <h2>Chat with Your <span class="gradient-text">AI Librarian</span></h2>
+      <p>Ask anything — get personalized book recommendations, summaries, and learning paths instantly.</p>
+    </div>
+    <div class="chat-wrapper">
+      <div class="chat-sidebar">
+        <h4>Try Asking:</h4>
+        <ul class="prompt-suggestions">
+          <li onclick="setPrompt(this)">📘 Best books to learn Python for beginners</li>
+          <li onclick="setPrompt(this)">🤖 Recommend AI books for 2024</li>
+          <li onclick="setPrompt(this)">📊 Top data science resources</li>
+          <li onclick="setPrompt(this)">🚀 Books on entrepreneurship and startups</li>
+          <li onclick="setPrompt(this)">🧠 Philosophy books everyone should read</li>
+          <li onclick="setPrompt(this)">🎨 Learn UX design from scratch</li>
+        </ul>
+        <div class="ai-note">
+          <p>🔒 Your conversations are private and secure.</p>
+        </div>
+      </div>
+      <div class="chat-box">
+        <div class="chat-header">
+          <div class="ai-avatar">🤖</div>
+          <div>
+            <div class="ai-name">e-Learner AI</div>
+            <div class="ai-status"><span class="status-dot"></span> Online</div>
+          </div>
+          <button class="clear-btn" onclick="clearChat()">Clear</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg ai-msg">
+            <div class="msg-avatar">🤖</div>
+            <div class="msg-bubble">
+              <p>Hello! I'm your AI librarian powered by Claude. Ask me for book recommendations, reading paths, or anything about learning a new subject!</p>
+              <span class="msg-time">Just now</span>
+            </div>
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <textarea id="chatInput" placeholder="Ask for book recommendations..." rows="1" onkeydown="handleKey(event)"></textarea>
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+            <span>Send</span> ➤
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="section features-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Why e-Learner</span>
+      <h2>Everything You Need to <span class="gradient-text">Learn Better</span></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>AI Recommendations</h3>
+        <p>Get hyper-personalized book suggestions based on your interests, skill level, and learning goals.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📖</div>
+        <h3>Read Instantly</h3>
+        <p>Access thousands of books online with our built-in reader — no downloads needed.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🗺️</div>
+        <h3>Learning Paths</h3>
+        <p>Follow curated step-by-step paths from beginner to expert in any subject.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💾</div>
+        <h3>Offline Access</h3>
+        <p>Download books to read offline anytime, anywhere — even without internet.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📝</div>
+        <h3>Notes & Highlights</h3>
+        <p>Annotate, highlight, and save your key insights as you read for easy review later.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📈</div>
+        <h3>Progress Tracking</h3>
+        <p>Monitor your reading streaks, goals, and achievements on a personalized dashboard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo"><span class="logo-icon">📚</span><span class="logo-text">e-<strong>Learner</strong></span></div>
+        <p>Your intelligent gateway to knowledge. Powered by AI, built for curious minds.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#library">Library</a></li>
+          <li><a href="#ai-chat">AI Chat</a></li>
+          <li><a href="#categories">Categories</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 e-Learner. All rights reserved. Built with ❤️ for learners worldwide.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- BOOK DETAIL MODAL -->
+<div class="modal-overlay" id="bookModal" onclick="closeModal('bookModal')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('bookModal')">✕</button>
+    <div id="bookModalContent"></div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal" onclick="closeModal('loginModal')">
+  <div class="modal-box auth-modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    <h2>Welcome Back 👋</h2>
+    <p>Login to access your library</p>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" placeholder="you@example.com">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" placeholder="••••••••">
+    </div>
+    <button class="btn-primary btn-full" onclick="fakeLogin()">Login</button>
+    <p class="auth-switch">Don't have an account? <a onclick="switchModal('loginModal','signupModal')">Sign Up</a></p>
+  </div>
+</div>
+
+<!-- SIGNUP MODAL -->
+<div class="modal-overlay" id="signupModal" onclick="closeModal('signupModal')">
+  <div class="modal-box auth-modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('signupModal')">✕</button>
+    <h2>Join e-Learner 🚀</h2>
+    <p>Start your learning journey today — free forever.</p>
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" placeholder="Your Name">
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" placeholder="you@example.com">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" placeholder="Create password">
+    </div>
+    <button class="btn-primary btn-full" onclick="fakeSignup()">Create Free Account</button>
+    <p class="auth-switch">Already have an account? <a onclick="switchModal('signupModal','loginModal')">Login</a></p>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="js/books.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
